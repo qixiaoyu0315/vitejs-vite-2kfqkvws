@@ -1,0 +1,112 @@
+/* 全局背景：最好用鲜艳的渐变色，玻璃效果才明显 */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* 玻璃卡片核心 */
+.glass-card {
+  background: rgba(255, 255, 255, 0.15); /* 半透明白 */
+  backdrop-filter: blur(12px); /* 模糊背景 */
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2); /* 亮色边框增强质感 */
+  border-radius: 20px;
+  padding: 2rem;
+  width: 350px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  color: white;
+}
+
+.input-box input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px;
+  border-radius: 5px;
+  color: white;
+  outline: none;
+}
+
+.input-box input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+/* 完成后的文字效果 */
+.completed .todo-text {
+  text-decoration: line-through; /* 划掉线 */
+  opacity: 0.5; /* 半透明 */
+}
+
+/* 1. 添加按钮的“玻璃态”样式升级 */
+.input-box {
+  display: flex;
+  gap: 10px; /* 输入框和按钮的间距 */
+  margin-bottom: 20px;
+}
+
+.input-box button {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.input-box button:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px); /* 悬浮微动动画 */
+}
+
+/* 2. Todo 条目布局优化 */
+.todo-item {
+  display: flex;
+  justify-content: space-between; /* 核心：让子元素两头对齐 */
+  align-items: center; /* 垂直居中 */
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.2s;
+}
+
+.todo-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* 3. 让文字撑满剩余空间，把按钮挤到最右边 */
+.todo-text {
+  flex: 1; /* 关键：占据所有剩余宽度 */
+  cursor: pointer;
+  text-align: left;
+  margin-right: 10px; /* 给删除按钮留点呼吸感 */
+}
+
+/* 4. 删除按钮美化 */
+.delete-btn {
+  background: rgba(255, 69, 58, 0.2); /* 淡淡的红色 */
+  border: 1px solid rgba(255, 69, 58, 0.4);
+  color: #ffbaba;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: 0.3s;
+}
+
+.delete-btn:hover {
+  background: rgba(255, 69, 58, 0.5);
+  opacity: 1;
+}
